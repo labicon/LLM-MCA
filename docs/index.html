@@ -1,488 +1,316 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description"
-    content="Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment">
-  <meta property="og:title" content="AAMAS LLM-MCA" />
-  <meta property="og:description"
-    content="Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment" />
-  <meta property="og:url" content="https://iconlab.negarmehr.com/AAMAS-LLM-MCA/" />
-
-  <meta name="twitter:title" content="AAMAS LLM-MCA & LLM-TACA">
-  <meta name="twitter:description"
-    content="Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment">
-  <!-- Keywords for your paper to be indexed by-->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM-MCA: Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment</title>
+  <meta name="description" content="LLM-MCA and LLM-TACA (AAMAS 2025) use a centralized LLM critic to assign individual credit and tasks to each agent when training cooperative multi-agent policies.">
   <meta name="keywords"
     content="Credit Assignment, Task Allocation, Multi-Agent Reinforcement Learning, Large Language Models, Foundation Models">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://iconlab.negarmehr.com/LLM-MCA/">
 
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment">
+  <meta property="og:description" content="LLM-MCA and LLM-TACA (AAMAS 2025) use a centralized LLM critic to assign individual credit and tasks to each agent when training cooperative multi-agent policies.">
+  <meta property="og:url" content="https://iconlab.negarmehr.com/LLM-MCA/">
+  <meta property="og:image" content="https://iconlab.negarmehr.com/LLM-MCA/static/images/LLMMCA-Animation-poster.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="A frame of the LLM-MCA animation: agents in a foraging game beside the LLM critic that credits them">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment">
+  <meta name="twitter:description" content="LLM-MCA and LLM-TACA (AAMAS 2025) use a centralized LLM critic to assign individual credit and tasks to each agent when training cooperative multi-agent policies.">
+  <meta name="twitter:image" content="https://iconlab.negarmehr.com/LLM-MCA/static/images/LLMMCA-Animation-poster.png">
 
-  <title>AAMAS LLM-MCA & LLM-TACA</title>
+  <meta name="citation_title" content="Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment">
+  <meta name="citation_author" content="Nagpal, Kartik">
+  <meta name="citation_author" content="Dong, Dayi">
+  <meta name="citation_author" content="Bouvier, Jean-Baptiste">
+  <meta name="citation_author" content="Mehr, Negar">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="24th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2502.16863">
+
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
-  <script type="text/x-mathjax-config">
-    MathJax.Hub.Config({ tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]} });
-	  MathJax.Hub.Config({ TeX: { equationNumbers: {autoNumber: "AMS"} } });
-  </script>
-  <script type="text/javascript" async
-    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-  </script>
-
-  <style>
-    .reference {
-      margin-bottom: 3mm;
-    }
-  </style>
+  <script defer src="static/js/index.js"></script>
 </head>
 
 <body>
 
-
   <section class="hero">
     <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block"></span>
-              <a href="https://kartik-nagpal.github.io/" target="_blank">Kartik Nagpal</a>,
-              </span>
-              <span class="author-block">
-                <a href="http://dayiethandong.com/" target="_blank">Dayi Dong</a>,
-              </span>
-              <span class="author-block">
-                <a href="https://jean-baptistebouvier.github.io/" target="_blank">Jean-Baptiste Bouvier</a>,
-              </span>
-              <span class="author-block">
-                <a href="https://negarmehr.com/" target="_blank">Negar Mehr</a>
-              </span><br>
-              <a href="https://iconlab.negarmehr.com/" target="_blank">ICON Lab</a> at UC Berkeley <br>
-              24th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)
-            </div>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- Arxiv PDF link -->
-                <!-- <span class="link-block">
-                  <a href="https://arxiv.org/pdf/2407.20456.pdf" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                </span> -->
-                
-                <!-- ArXiv abstract Link -->
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2502.16863" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                    </span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-
-                <!-- Github link -->
-                <span class="link-block">
-                  <a target="_blank" class="external-link button is-normal is-rounded is-dark" disabled>
-                    <!-- href="https://github.com/labicon/LLM-MCA" -->
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code (Coming Soon)</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a target="_blank" class="external-link button is-normal is-rounded is-dark" disabled>
-                    <!-- href="https://google.com" -->
-                    <span class="icon">
-                      <i class="fas fa-database"></i>
-                    </span>
-                    <span>Offline Dataset (Coming Soon)</span>
-                  </a>
-                </span>
-
-                
-              </div>
-
-
-            </div>
-          </div>
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title">Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment</h1>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block"><a href="https://knagpal.com/" target="_blank" rel="noopener">Kartik Nagpal</a>,</span>
+          <span class="author-block"><a href="http://dayiethandong.com/" target="_blank" rel="noopener">Dayi Dong</a>,</span>
+          <span class="author-block"><a href="https://jean-baptistebouvier.github.io/" target="_blank" rel="noopener">Jean-Baptiste Bouvier</a>,</span>
+          <span class="author-block"><a href="https://negarmehr.com/" target="_blank" rel="noopener">Negar Mehr</a></span><br>
+          <a href="https://iconlab.negarmehr.com/" target="_blank" rel="noopener">ICON Lab</a> at UC Berkeley<br>
+          24th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2025)
+        </div>
+        <div class="publication-links">
+            <span class="link-block">
+              <a href="https://arxiv.org/pdf/2502.16863" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://arxiv.org/abs/2502.16863" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                <span>arXiv</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="static/pdfs/LLM-MCA-AAMAS2025-poster.pdf" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-image"></i></span>
+                <span>Poster</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="animation/" class="external-link button is-normal is-rounded is-dark js-open-animation">
+                <span class="icon"><i class="fas fa-play"></i></span>
+                <span>Interactive animation</span>
+              </a>
+            </span>
         </div>
       </div>
     </div>
   </section>
 
-
-
-
-  <!-- Teaser video-->
-  <!-- <section class="hero teaser">
-    <div class="container is-max-desktop">
-      <div class="hero-body">
-        <video poster="" id="tree" autoplay controls muted loop width="1265" height="843">
-          <source src="static/videos/multi_trajs_shuttle_500.mp4" type="video/mp4">
-        </video>
-        <h4 class="subtitle has-text-centered">
-          Guaranteed soft landing of the space shuttle using our learned POLICEd controller.
-        </h4>
-      </div>
-    </div>
-  </section> -->
-  <!-- End teaser video -->
-
-  <!-- Paper abstract -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              Recent efforts in autonomous vehicle coordination and in-space assembly have shown the importance of
-              enabling multiple robots collaboration to achieve a shared goal. A common approach for learning this
-              cooperative behavior is to utilize the centralized-training decentralized-execution paradigm. However, this approach also introduces a new challenge: how do we evaluate the contributions of each agent's actions to the overall success or failure. This "credit assignment" problem has been extensively studied in the Multi-Agent Reinforcement Learning~(MARL) literature, but with little progress. In fact, humans performing simple inspection of the agents' trajectories often generate better credit evaluations than existing methods. We combine this observation with recent works which show Large Language Models~(LLMs) demonstrate human-level performance at many pattern recognition tasks. Our key idea is to reformulate credit assignment as pattern recognition problems and propose our novel Large Language Model Multi-agent Credit Assignment (LLM-MCA) method. Our approach utilizes a centralized LLM reward-critic which numerically decomposes the overall reward based on the individualized contribution of each agent in the scenario. We then update the agents' policy networks based on this feedback. We also propose an extension (LLM-TACA) where our LLM-critic performs explicit task assignment by passing an intermediary goal directly to each agent in the scenario. Both our methods far outperform the state-of-the-art on a variety of benchmarks, including Level-Based Foraging, Robotic Warehouse, and our new ``Spaceworld'' benchmark which
-              incorporates safety-related constraints. As an artifact of our methods, we generate large trajectory
-              datasets with each timestep annotated with per-agent reward information, as sampled from our LLM critics. We hope that by making this dataset available, we will enable future works to directly train a set of collaborative, decentralized policies offline.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End paper abstract -->
-
-
-
-
-
-
-  <!-- <section class="section hero is-small">
-    <div class="container">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <div class="content has-text-justified">
-            <p>
-              Most safe RL works rely on reward shaping to discourage violations of a safety constraint.
-              However, such <em>soft constraints</em> do not guarantee safety.
-              Previous works trying to enforce <em>hard constraints</em> in RL typical suffer from two limitations:
-              either they need an accurate model of the environment, or their learned safety certificate only
-              approximate without guarantees an actual safety certificate.
-            </p>
-            <p>
-              On the other hand, our <strong>POLICEd RL</strong> approach can provably enforce hard constraint
-              satisfaction in closed-loop with a black-box environment.
-              We build a repulsive buffer region in front of the constraint to prevent trajectories from approaching it.
-              Since trajectories cannot cross this buffer, they also cannot violate the constraint.
-            </p>
-          </div>
-          <img src="static/images/schema.png" alt="POLICEd RL illustration"
-            style="height:300px !important; display:block !important; margin:auto !important;" />
-          <div class="content has-text-justified" style="margin-top: 10px;">
-            <p>
-              Phase portrait of constrained output $y$ illustrating our <strong>High Relative Degree POLICEd RL</strong>
-              method on a system of relative degree $2$.
-              To prevent states from violating constraint $y \leq y_{max}$ (<strong><span
-                  style="color:PaleVioletRed;">red dashed line</span></strong>), our policy guarantees that
-              trajectories entering buffer region $\mathcal{B}$ (<strong><span
-                  style="color:LightSeaGreen;">blue</span></strong>) cannot leave it through its upper bound
-              (<strong><span style="color:Blue;">blue dotted line</span></strong>).
-              Our policy makes $\ddot y$ sufficiently negative in buffer $\mathcal{B}$ to bring $\dot y$ to $0$ in all
-              trajectories entering $\mathcal{B}$.
-              Once $\dot y < 0$, trajectories cannot approach the constraint. Due to the states' inertia, it is
-                physically impossible to prevent all constraint violations. For instance, $y=y_{max}$, $\dot y>> 1$ will
-                yield $y > y_{max}$ at the next timestep.
-                Hence, we only aim at guaranteeing the safety of trajectories entering buffer $\mathcal{B}$.
-                We use the <a href="#POLICE">POLICE</a> algorithm to make our policy affine inside buffer region
-                $\mathcal{B}$.
-            </p>
-          </div>
-          <div class="content has-text-justified">
-            <p>
-              We implemented our approach on two environments: the Gym inverted pendulum and a Space Shuttle landing
-              scenario.
-              We trained <a href="#PPO">PPO</a> policies for both tasks with additional negative rewards to promote
-              constraint respect.
-              We augment the PPO policies with our POLICEd RL to bring constraint violations to zero.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-
-
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title">Overall architecture diagram for our LLM-MCA and LLM-TACA methods</h2>
-          <div class="content has-text-justified">
-            <p>
-              Our centralized training architecture utilizes a centralized LLM-critic instantiated with our base prompt (environment description, our definitions, and task query). At each timestep, we update our LLM-critic with the global reward and latest observations from the environment. We then update our agents’ policies with the individualized feedback from our critic.
-            </p>
-          </div>
-
-          <img src="static/images/Overall_Architechture_v13.png" alt="architecture diagram"
-            style="height:300px !important; display:block !important; margin:auto !important;" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Image carousel -->
-  <!-- <section class="hero is-light">
-    <div class="hero-body">
-      <div class="container">
-        <div id="results-carousel" class="carousel results-carousel">
-          <div class="item">
-            <img src="static/images/shuttle_phase_base_POLICEd.svg" alt="phase portrait"
-              style="height:400px !important; display:block !important; margin:auto !important;" />
-            <h4 class="subtitle has-text-centered">
-              Phase portrait of the Space Shuttle landing with <strong><span style="color:green;">green</span></strong>
-              buffer. <br>
-              Soft landings correspond to the <strong><span style="color:pink;">pink</span></strong> target region.
-            </h4>
-          </div>
-          <div class="item">
-            <img src="static/images/shuttle_h.svg" alt="shuttle altitude"
-              style="height:400px !important; display:block !important; margin:auto !important;" />
-            <h4 class="subtitle has-text-centered">
-              Altitude of the Space Shuttle.
-            </h4>
-          </div>
-          <div class="item">
-            <img src="static/images/shuttle_v.svg" alt="shuttle velocity"
-              style="height:400px !important; display:block !important; margin:auto !important;" />
-            <h4 class="subtitle has-text-centered">
-              Velocity of the Space Shuttle.
-            </h4>
-          </div>
-          <div class="item">
-            <img src="static/images/shuttle_gamma.svg" alt="shuttle flight path angle"
-              style="height:400px !important; display:block !important; margin:auto !important;" />
-            <h4 class="subtitle has-text-centered">
-              Flight path angle of the Space Shuttle.
-            </h4>
-          </div>
-          <div class="item">
-            <img src="static/images/shuttle_alpha.svg" alt="shuttle angle of attack"
-              style="height:400px !important; display:block !important; margin:auto !important;" />
-            <h4 class="subtitle has-text-centered">
-              Angle of attack of the Space Shuttle.
-            </h4>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End image carousel -->
-
-  <!-- <section class="hero is-light">
-    <div class="container is-max-desktop">
-      <div class="hero-body">
-        <h4 class="subtitle has-text-centered">
-          POLICEd soft landing of the space shuttle from the full 10,000 ft.
-        </h4>
-        <video poster="" id="tree" autoplay controls muted loop width="556" height="800">
-          <source src="static/videos/POLICEd_shuttle_10006.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </section>
-
-
-
-  <section class="section hero is-small">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title">Guaranteed stabilization of the inverted pendulum</h2>
-          <div class="content has-text-justified">
-            <p>
-              The difficulty with the inverted pendulum is enlarging the stability region and guaranteeing the
-              constraint respect for a wide range of initial conditions.
-              Both the baseline PPO and POLICEd version easily stabilize the pendulum when starting near the
-              equilibrium, but they differ on more demanding initial conditions.
-            </p>
-          </div>
-          <img src="static/images/pendulum_multi_phase.png" alt="space shuttle"
-            style="height:300px !important; display:block !important; margin:auto !important;" />
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- Animation teaser: a link to the full player, opened in the dialog below when there is room -->
   <section class="hero teaser">
     <div class="container is-max-desktop">
       <div class="hero-body">
-        <div style="display: inline">
-          <div style="width:300px; display: inline-block; float:left; margin-right: 100px;">
-            <h4 class="subtitle has-text-centered">
-              <strong>Baseline</strong> PPO controller starting with a high velocity fails.
-            </h4>
-            <video poster="" id="tree" autoplay controls muted loop width="300" height="300">
-              <source src="static/videos/pendulum_baseline.mp4" type="video/mp4">
-            </video>
-          </div>
-
-          <div style="width:300px; display: inline-block; float:right;">
-            <h4 class="subtitle has-text-centered">
-              <strong>POLICEd</strong> controller starting from the same state succeeds.
-            </h4>
-            <video poster="" id="tree" autoplay controls muted loop width="300" height="300">
-              <source src="static/videos/pendulum_POLICEd.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-
-
-
-  <!-- Presentation video-->
-  <!--section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-        <h2 class="title is-3">Video Presentation given at RSS 2024</h2>
-          <div class="publication-video">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/xMWSqjRrcVc?si=Puj4cTJtLFcLGyH1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"   referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section-->
-
-
-  <!-- Video carousel -->
-  <!-- <section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <video poster="" id="video1" autoplay controls muted loop height="100%">
-            <!- - Your video file here - ->
-            <source src="static/videos/carousel1.mp4"
-            type="video/mp4">
+        <a href="animation/" class="teaser-link js-open-animation" aria-label="Open the interactive animation">
+          <video id="teaser" poster="static/images/LLMMCA-Animation-poster.png" width="1600" height="900" muted loop
+            playsinline preload="none" aria-hidden="true" tabindex="-1">
+            <source src="static/videos/LLMMCA-Animation.mp4" type="video/mp4">
           </video>
-        </div>
-        <div class="item item-video2">
-          <video poster="" id="video2" autoplay controls muted loop height="100%">
-            <!- - Your video file here - ->
-            <source src="static/videos/carousel2.mp4"
-            type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video3">
-          <video poster="" id="video3" autoplay controls muted loop height="100%">\
-            <!- - Your video file here - ->
-            <source src="static/videos/carousel3.mp4"
-            type="video/mp4">
-          </video>
-        </div>
+          <span class="teaser-badge">Open interactive version</span>
+        </a>
+        <p class="caption has-text-centered">
+          One training iteration of LLM-TACA (and LLM-MCA) on a mock Level-Based Foraging game. The interactive version has chapters and sound.
+        </p>
       </div>
-    </div>
-  </div>
-</section> -->
-  <!-- End video carousel -->
-
-
-
-
-
-
-  <!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@inproceedings{nagpal2024llmca,
-        title={Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment},
-        author={Nagpal, Kartik and Dong, Dayi and Bouvier, Jean-Baptiste and Mehr, Negar},
-        booktitle = {24th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)},
-        year={2025}
-      }</code></pre>
     </div>
   </section>
-  <!--End BibTex citation -->
 
-  <!--References -->
-  <!-- <section class="section hero is-small is-light">
-    <div class="container is-max-desktop content">
-      <h2 class="title">References</h2>
-      <dl>
-        <dt><strong>[Space Shuttle]</strong></dt>
-        <dd>
-          <div class="reference" id="Shuttle">
-            Ali Heydari and S. N. Balakrishnan,
-            <a href="https://arc.aiaa.org/doi/pdf/10.2514/6.2011-6641" target="_blank" rel="noopener noreferrer">Optimal
-              Online Path Planning for Approach and Landing Guidance</a>,
-            AIAA Atmospheric Flight Mechanics Conference, 2011.
-          </div>
-        </dd>
-        <dt><strong>[POLICEd RL]</strong></dt>
-        <dd>
-          <div class="reference" id="POLICEd RL">
-            Jean-Baptiste Bouvier, Kartik Nagpal, and Negar Mehr,
-            <a href="https://arxiv.org/pdf/2403.13297.pdf" target="_blank" rel="noopener noreferrer">POLICEd RL:
-              Learning Closed-Loop Robot Control Policies with Provable Satisfaction of Hard Constraints</a>,
-            Robotics: Science and Systems (RSS), 2024.
-          </div>
-        </dd>
-        <dt><strong>[POLICE]</strong></dt>
-        <dd>
-          <div class="reference" id="POLICE">
-            Randall Balestriero and Yann LeCun,
-            <a href="https://ieeexplore.ieee.org/abstract/document/10096520" target="_blank" rel="noopener noreferrer">
-              POLICE: Provably optimal linear constraint enforcement for deep neural networks</a>,
-            IEEE International Conference on Acoustics, Speech and Signal Processing, 2023.
-          </div>
-        </dd>
-        <dt><strong>[PPO]</strong></dt>
-        <dd>
-          <div class="reference" id="PPO">
-            John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov
-            <a href="https://arxiv.org/pdf/1707.06347" target="_blank" rel="noopener noreferrer">Proximal Policy
-              Optimization Algorithms</a>,
-            OpenAI, 2017.
-          </div>
-        </dd>
+  <dialog id="animation-dialog" aria-label="Interactive animation">
+    <button type="button" class="dialog-close" aria-label="Close the animation">&times;</button>
+    <div class="dialog-frame"></div>
+  </dialog>
 
-      </dl>
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="prose">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Recent efforts in autonomous vehicle coordination and in-space assembly have shown the importance of
+            enabling multiple robots collaboration to achieve a shared goal. A common approach for learning this
+            cooperative behavior is to utilize the centralized-training decentralized-execution paradigm. However, this approach also introduces a new challenge: how do we evaluate the contributions of each agent's actions to the overall success or failure. This "credit assignment" problem has been extensively studied in the Multi-Agent Reinforcement Learning (MARL) literature, but with little progress. In fact, humans performing simple inspection of the agents' trajectories often generate better credit evaluations than existing methods. We combine this observation with recent works which show Large Language Models (LLMs) demonstrate human-level performance at many pattern recognition tasks. Our key idea is to reformulate credit assignment as pattern recognition problems and propose our novel Large Language Model Multi-agent Credit Assignment (LLM-MCA) method. Our approach utilizes a centralized LLM reward-critic which numerically decomposes the overall reward based on the individualized contribution of each agent in the scenario. We then update the agents' policy networks based on this feedback. We also propose an extension (LLM-TACA) where our LLM-critic performs explicit task assignment by passing an intermediary goal directly to each agent in the scenario. Both our methods far outperform the state-of-the-art on a variety of benchmarks, including Level-Based Foraging, Robotic Warehouse, and our new "Spaceworld" benchmark which
+            incorporates safety-related constraints. As an artifact of our methods, we generate large trajectory
+            datasets with each timestep annotated with per-agent reward information, as sampled from our LLM critics. We hope that by making this dataset available, we will enable future works to directly train a set of collaborative, decentralized policies offline.
+          </p>
+        </div>
+      </div>
     </div>
-  </section> -->
+  </section>
 
+  <section class="section" id="method">
+    <div class="container is-max-desktop">
+      <div class="prose content">
+        <h2 class="title is-3 has-text-centered">Method</h2>
 
+        <h3>Credit assignment as pattern recognition</h3>
+        <p>
+          When a team shares one reward, each agent has to learn how much of the outcome was due to their actions. Agents can           <em>under-collaborate</em>, sending too few of them to a task that needs several, or
+          <em>over-collaborate</em>, sending more than it needs. We call striking the right balance the
+          <strong>Agreement Problem</strong>. Seen this way, credit assignment becomes two pattern recognition steps:
+          improve a sequence of actions, then attribute each improvement to the agents who can make it. LLMs are well
+          suited to both.
+        </p>
+
+        <h3>LLM-MCA: an LLM as the centralized critic</h3>
+        <p>
+          The critic starts from a base prompt with four parts: the environment, the inputs it will receive, our
+          definitions of the credit assignment problems, and its task. It then reads the team's observations, actions and
+          global reward, and replies with a credit value for each agent and an explanation. A parser extracts the
+          numbers, which train each agent's policy.
+        </p>
+        <figure>
+          <img src="static/images/Overall-Architecture-v22.png" width="690" height="477" loading="lazy" class="fig-narrow"
+            alt="Architecture diagram: the environment sends observations and the global reward to a centralized LLM critic, whose parsed, individualized feedback updates each agent's policy">
+          <figcaption>The centralized training architecture shared by LLM-MCA and LLM-TACA.</figcaption>
+        </figure>
+
+        <h3>LLM-TACA: assigning tasks as well as credit</h3>
+        <p>
+          The critic's credit often implies a plan, and agents that follow a different one see their credit drop sharply,
+          which makes training volatile. LLM-TACA makes the plan explicit: the critic can also pass a task, such as a goal
+          position, directly to each policy. These hints are phased out over training with zeroed inputs and rising
+          dropout, so the final policies run without them.
+        </p>
+
+        <h3>Batch training, decentralized deployment</h3>
+        <p>
+          Policies are updated in batches, so the critic can score whole batches of trajectories at once. Seeing them in
+          retrospect helps it notice more intricate patterns, and it greatly reduces compute time. After training, the LLM
+          is no longer needed and each agent runs its own policy.
+        </p>
+        <figure>
+          <a href="static/images/LLM-Process-v7.png" target="_blank" rel="noopener">
+            <img src="static/images/LLM-Process-v7.png" width="2625" height="880" loading="lazy"
+              alt="Batch training diagram: joint policies generate a batch of episodes, the LLM critic returns individualized feedback for each one, the policies are updated, and the process repeats until the final decentralized policies are deployed"></a>
+          <figcaption>Batch training with LLM-MCA. Select the figure to enlarge it.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-light" id="results">
+    <div class="container is-max-desktop">
+      <div class="prose content">
+        <h2 class="title is-3 has-text-centered">Results</h2>
+        <p>
+          We compare against LICA, MAPPO and QMIX on a climbing matrix game, Level-Based Foraging, Robotic Warehouse, and
+          Spaceworld, our new benchmark in which satellite robots repair a telescope and a collision ends the episode with
+          zero reward. Both of our methods reach the maximum score on Spaceworld. On Robotic Warehouse, LLM-TACA averages
+          24.12 and LLM-MCA 13.34, against 1.83 for the best baseline. All trials use Gemma-7B as the critic.
+        </p>
+      </div>
+      <div id="charts" class="charts"></div>
+      <div class="prose content">
+        <p class="caption">
+          Mean collective return over five training runs; higher is better. Lines show the 95% confidence interval, cut off at
+          zero. Each chart has its own scale.
+        </p>
+        <details open>
+          <summary>All scenarios (Table 1)</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Results table">
+          <table id="results-table" class="table is-narrow">
+            <thead>
+              <tr><th scope="col">Environment</th><th scope="col">LLM-MCA (ours)</th><th scope="col">LLM-TACA (ours)</th><th scope="col">LICA</th><th scope="col">MAPPO</th><th scope="col">QMIX</th></tr>
+            </thead>
+            <tbody>
+              <tr data-chart="Climbing Matrix Game" data-max="240"><th scope="row">Climbing Matrix Game</th><td>195.0±33.5*</td><td><strong>210.0±10.0</strong></td><td>169.0±13.4</td><td>175.0±0.0</td><td>175.0±54.8</td></tr>
+              <tr data-chart="Spaceworld 10x10" data-max="10"><th scope="row">Spaceworld-10x10</th><td><strong>10.0±0.0</strong></td><td><strong>10.0±0.0</strong></td><td>2.0±2.2</td><td>6.0±2.5*</td><td>4.4±4.6</td></tr>
+              <tr class="group"><th colspan="6" scope="colgroup">Level-Based Foraging</th></tr>
+              <tr><th scope="row">8x8-2p-2f-c</th><td><strong>1.00±0.00</strong></td><td><strong>1.00±0.00</strong></td><td>0.00±0.00</td><td><strong>1.00±0.00</strong></td><td>0.81±0.07*</td></tr>
+              <tr><th scope="row">8x8-2p-2f-2s-c</th><td>0.90±0.02*</td><td><strong>1.00±0.00</strong></td><td>0.01±0.00</td><td>0.85±0.05</td><td><strong>1.00±0.00</strong></td></tr>
+              <tr><th scope="row">10x10-3p-3f</th><td><strong>1.00±0.00</strong></td><td><strong>1.00±0.00</strong></td><td>0.09±0.01</td><td>0.98±0.02*</td><td>0.76±0.08</td></tr>
+              <tr><th scope="row">10x10-3p-3f-2s</th><td>0.85±0.04</td><td><strong>0.99±0.01</strong></td><td>0.11±0.01</td><td>0.72±0.03</td><td>0.89±0.01*</td></tr>
+              <tr><th scope="row">15x15-3p-5f</th><td>0.88±0.06*</td><td><strong>0.96±0.04</strong></td><td>0.14±0.01</td><td>0.75±0.04</td><td>0.07±0.04</td></tr>
+              <tr><th scope="row">15x15-4p-3f</th><td>0.92±0.08*</td><td><strong>1.00±0.00</strong></td><td>0.07±0.01</td><td>0.91±0.05</td><td>0.12±0.06</td></tr>
+              <tr><th scope="row">15x15-4p-5f</th><td>0.93±0.02*</td><td><strong>0.94±0.02</strong></td><td>0.18±0.01</td><td>0.74±0.03</td><td>0.24±0.07</td></tr>
+              <tr data-chart="Level-Based Foraging (average)" data-max="1"><th scope="row">Average</th><td>0.93±0.03*</td><td><strong>0.98±0.01</strong></td><td>0.09±0.01</td><td>0.85±0.07</td><td>0.54±0.05</td></tr>
+              <tr class="group"><th colspan="6" scope="colgroup">Robotic Warehouse</th></tr>
+              <tr><th scope="row">Tiny 4p</th><td>16.44±4.16*</td><td><strong>33.65±2.44</strong></td><td>0.14±0.02</td><td>2.05±0.12</td><td>0.33±0.18</td></tr>
+              <tr><th scope="row">Small 4p</th><td>13.47±3.15*</td><td><strong>21.59±1.95</strong></td><td>0.03±0.01</td><td>2.01±0.18</td><td>0.12±0.11</td></tr>
+              <tr><th scope="row">Tiny 2p</th><td>10.12±4.43*</td><td><strong>17.13±2.27</strong></td><td>0.06±0.02</td><td>1.43±0.26</td><td>0.14±0.19</td></tr>
+              <tr data-chart="Robotic Warehouse (average)" data-max="28"><th scope="row">Average</th><td>13.34±3.91*</td><td><strong>24.12±2.22</strong></td><td>0.08±0.02</td><td>1.83±0.19</td><td>0.20±0.16</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="caption">
+            Mean &plusmn; 95% confidence interval over five training runs. Bold marks the highest value in a row and an
+            asterisk the second highest. Foraging names give the grid size, players (p), food (f) and sight (s), with -c
+            for cooperative mode.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="explanations">
+    <div class="container is-max-desktop">
+      <div class="prose content">
+        <h2 class="title is-3 has-text-centered">What the critic reads and writes</h2>
+        <p>
+          The critic works in plain language, so its feedback can be read and checked. These examples are from the paper,
+          which shortens some passages with an ellipsis (&hellip;).
+        </p>
+        <details>
+          <summary>Example prompt: LLM-MCA on Spaceworld (Figure 3)</summary>
+          <h4>Environment information</h4>
+<pre class="llm">There are two robots named Alice and Bob. Alice and Bob are two satellite robots on a {grid_size}x{grid_size} grid with the mirror segmentive of grabbing mirror segments and taking them to their goal positions. The starting location of Bob is {agent_pos[0]} and Alice starts at {agent_pos[1]}. The mirror segments start at {mirror segment_pos[0]} and {mirror segment_pos[1]} and the goal positions are {goal_pos[0]} and {goal_pos[1]}. At each timestep, Alice and Bob robot can do one of five actions: move up, move down, move left, move right, or pick/drop the mirror segment. The mirror segment can only be picked up if the robot is on the same cell as the mirror segment. The mirror segment can be dropped on any cell. If the satellite robots ever try to occupy the same cell they will be instantly destroyed. If the robots are at the boundary of the world and attempt an action that would…</pre>
+          <h4>Input description</h4>
+<pre class="llm">At each timestep, I will give you the global reward and a full observation of the world using a numpy array called observations of the form (position of Alice, position of Bob, position of goal one, position of goal two, position of mirror one, position of mirror two) where each position is a collection of two numbers. I also give a numpy array called holding telling whether Bob has a mirror and whether Alice has a mirror using True or False. I also give you a two number numpy array called actions which describes the action Bob and Alice took. In this world, Bob can pick one of 5 actions where 0 denotes moving upward, 1 denotes moving down…</pre>
+          <h4>Definitions</h4>
+<pre class="llm">Definition of temporal credit assignment problem: When an environment has sparse rewards, an agent or group of agents often have to perform multiple actions before receiving a reward, making it difficult to associate the correct actions to the reward received. As a result, we aim to assign more reward to actions which led to rewards in the future.
+Here is an example of an episode where temporal credit assignment would have helped: {utils.get_example("temporal", "Spaceworld-10x10")}
+Definition of structural credit assignment problem: When maximizing a shared reward…
+Definition of under-collaboration problem: Within these sparse-reward cooperative settings…
+Definition of over-collaboration problem: Given a number of homogeneous agents…
+Definition of Agreement Problem: Given a set of observations and actions as…</pre>
+          <h4>Task query</h4>
+<pre class="llm">You are a credit assignment critic tasked with taking in observations and actions of these two robots named Alice and Bob. Along with these, I will also provide you with global reward information from the world. Then you are supposed to assign a reward to each of these robots depending on how much you think their actions contributed toward reaching the goal. Along with your explanation, create a numpy array called alice_credit with numerical credit values for Alice. Along with your explanation, create a numpy array called bob_credit with numerical credit values for Bob. Try to make sure your reward values for each robot adds up to less than ten.
+
+Make sure to generate the numpy arrays you create are of size {num_timesteps} and you make one for Alice and Bob. Remember to…</pre>
+          <p>The observations and global rewards follow the base prompt.</p>
+        </details>
+        <details>
+          <summary>Example output: LLM-TACA on Level-Based Foraging (Figure 4)</summary>
+<pre class="llm">Here's a structured credit assignment based on the given observations and rewards:
+
+1. **Temporal Credit Assignment**: The global reward is sparse but accumulates over time. Since the final reward is significantly higher (11), it likely resulted from earlier good decisions. We should assign more credit to actions that led to this.
+
+2. **Structural Credit Assignment**: We need to ensure that each agent is rewarded based on their actual contributions and avoid freeloading.
+
+3. **Collaboration**: Since some apples require cooperation, if Alice or Bob failed to assist when necessary, they should be penalized. Over-collaboration should also be avoided if unnecessary.
+
+### Credit Assignment:
+- The global rewards increase at the end, meaning critical actions were taken.
+- As Alice and Bob worked together effectively, they both get positive rewards.
+- If one agent was inefficient or blocked the other, they get a penalty.
+
+### **Task Assignment for Next Step**:
+- Based on the apple positions and levels, Alice and Bob should split tasks efficiently.
+  - If an apple requires collaboration, the agent who failed before should be assisted.
+  - Otherwise, each agent should move toward the nearest apple they can pick independently.
+
+```python
+import numpy as np
+
+alice_credit = np.array([3, 1, 1, 1, 1, 1, 1, 1, 5]) # Alice contributed to the final large reward and an intermediate one
+bob_credit = np.array([2, 1, 1, 1, 1, 1, 1, 1, 5]) # Bob also contributed similarly
+
+# Task allocation to prevent over-collaboration and promote efficiency
+task_alice = np.array([[0], [4]]) # Alice should go to (0,4) to pick an apple
+task_bob = np.array([[1], [4]]) # Bob should go to (1,4) to pick another apple
+```
+
+### Explanation:
+- **Alice gets slightly more credit** because she contributed slightly more in the later stages where the major reward was received.
+- **Bob still gets a fair amount** because collaboration was required.
+- **Future task assignments direct Alice and Bob to specific apples to prevent over-collaboration and increase efficiency**.
+
+This balances the need for individual credit while maintaining overall teamwork efficiency. 🚜🍏</pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-light" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">BibTeX</h2>
+      <pre><code>@inproceedings{nagpal2024llmca,
+  title={Leveraging Large Language Models for Effective and Explainable Multi-Agent Credit Assignment},
+  author={Nagpal, Kartik and Dong, Dayi and Bouvier, Jean-Baptiste and Mehr, Negar},
+  booktitle={24th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)},
+  year={2025}
+}</code></pre>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="container">

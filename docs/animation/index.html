@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LLM-MCA: how an LLM assigns credit to each agent</title>
+<meta name="description" content="Interactive walkthrough of LLM-MCA and LLM-TACA (AAMAS 2025): an LLM critic assigns individual credit and tasks to agents in a multi-agent foraging game." />
+<link rel="icon" href="../static/images/favicon.ico" type="image/x-icon" />
+<link rel="preload" href="./fonts/texgyrepagella-regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/texgyrepagella-bold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/texgyrepagella-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <a class="back" href="../">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>
+      Back to the project page
+    </a>
+    <h1>How an LLM assigns credit to each agent</h1>
+    <p>One training iteration of <strong>LLM-MCA</strong> and <strong>LLM-TACA</strong>
+      (<a href="https://arxiv.org/abs/2502.16863" target="_blank" rel="noreferrer">Nagpal, Dong, Bouvier &amp; Mehr, AAMAS 2025</a>)
+      on a mock Level-Based Foraging game.</p>
+  </header>
+  <div class="stage-box">
+    <svg id="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated walkthrough of the LLM-MCA training loop"></svg>
+  </div>
+  <div class="controls" id="controls">
+    <button type="button" id="play" class="play" aria-label="Pause">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5 3l12 7-12 7z"/></svg>
+    </button>
+    <div class="scrub">
+      <input type="range" id="scrub" min="0" max="102.27" step="0.01" value="0" aria-label="Timeline" />
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+    </div>
+    <span class="time" id="time">0:00</span>
+    <button type="button" id="speed" class="speed" aria-label="Playback speed">1×</button>
+    <button type="button" id="sound" class="sound" aria-pressed="false" aria-label="Sound" title="Sound off (m)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-spk" d="M2.5 7.5h3.2L10 4v12l-4.3-3.5H2.5z"/><path class="i-on" d="M13 7.2a4 4 0 0 1 0 5.6M15.3 4.9a7.3 7.3 0 0 1 0 10.2"/><path class="i-off" d="M13.2 7.6l4.8 4.8M18 7.6l-4.8 4.8"/></svg>
+    </button>
+  </div>
+  <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+  <p class="foot">Drag the timeline or jump to a chapter.</p>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

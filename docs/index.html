@@ -141,7 +141,7 @@
         <h3>LLM-MCA: an LLM as the centralized critic</h3>
         <p>
           Our critic is instantiated with a textual base prompt composed of four parts: the environment, a description of the inputs it will receive, our definitions of the credit assignment problems, and a description of its task as a credit critic. Then, at every environment step, the critic reads the team's observations, actions and
-          global reward, and replies with a credit value for each agent and an explanation of its reasoning. A parser extracts these credit numbers and uses them to train each agent's policy.
+          global rewards, and assigns each agent a credit value at each step, along with an explanation of its reasoning. A parser extracts these credit numbers and uses them to train each agent's policy.
         </p>
         <figure>
           <img src="static/images/Overall-Architecture-v22.png" width="690" height="477" loading="lazy" class="fig-narrow"
@@ -151,7 +151,7 @@
 
         <h3>LLM-TACA: assigning tasks as well as credit</h3>
         <p>
-          The critic's credit often implies a plan, and agents that follow a different one see their credit drop sharply leading to training volatility. LLM-TACA makes the plan explicit: the critic can also pass a task identifier (such as a goal position) directly to each policy. These hints are phased out over training with zeroed inputs and rising dropout, such that the final policies run without them.
+          The critic's credit often implies a plan, and agents that follow a different one see their credit drop sharply leading to training volatility. LLM-TACA makes the plan explicit: the critic can also pass a task identifier (such as a goal position) directly to each policy. During training, we gradually remove these hints by increasingly masking or zeroing them. The final policies operate without them.
         </p>
 
         <h3>Batch training, decentralized deployment</h3>
@@ -181,7 +181,7 @@
       <div id="charts" class="charts"></div>
       <div class="prose content">
         <p class="caption">
-          Mean collective return over five training runs; higher is better. Lines show the 95% confidence interval, cut off at zero. Each chart has its own scale.
+          Mean collective return over five training runs; higher is better. Whiskers show 95% confidence intervals, clipped at zero. Each chart has its own scale.
         </p>
         <details open>
           <summary>All scenarios (Table 1)</summary>

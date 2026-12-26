@@ -133,19 +133,15 @@
 
         <h3>Credit assignment as pattern recognition</h3>
         <p>
-          When a team shares one reward, each agent has to learn how much of the outcome was due to their actions. Agents can           <em>under-collaborate</em>, sending too few of them to a task that needs several, or
-          <em>over-collaborate</em>, sending more than it needs. We call striking the right balance the
-          <strong>Agreement Problem</strong>. Seen this way, credit assignment becomes two pattern recognition steps:
-          improve a sequence of actions, then attribute each improvement to the agents who can make it. LLMs are well
-          suited to both.
+          When a team shares one reward, each agent has to learn how much of the outcome was due to their actions. Even after learning the dynamics and rules of the environment, these decentralized agent teams can often <em>under-collaborate</em> by sending too few of them to a task that needs several, or
+          <em>over-collaborate</em> by sending more than it needs. We denote striking the right balance the
+          <strong>Agreement Problem</strong>. Seen this way, the job of assigning credit to the agents in a team becomes two pattern recognition steps: (1) identify how to improve the team's actions, then (2) attribute each improvement to the agents responsible. We have found that large language models (LLMs) are well suited to both.
         </p>
 
         <h3>LLM-MCA: an LLM as the centralized critic</h3>
         <p>
-          The critic starts from a base prompt with four parts: the environment, the inputs it will receive, our
-          definitions of the credit assignment problems, and its task. It then reads the team's observations, actions and
-          global reward, and replies with a credit value for each agent and an explanation. A parser extracts the
-          numbers, which train each agent's policy.
+          Our critic is instantiated with a textual base prompt composed of four parts: the environment, a description of the inputs it will receive, our definitions of the credit assignment problems, and a description of its task as a credit critic. Then, at every environment step, the critic reads the team's observations, actions and
+          global reward, and replies with a credit value for each agent and an explanation of its reasoning. A parser extracts these credit numbers and uses them to train each agent's policy.
         </p>
         <figure>
           <img src="static/images/Overall-Architecture-v22.png" width="690" height="477" loading="lazy" class="fig-narrow"
@@ -155,17 +151,13 @@
 
         <h3>LLM-TACA: assigning tasks as well as credit</h3>
         <p>
-          The critic's credit often implies a plan, and agents that follow a different one see their credit drop sharply,
-          which makes training volatile. LLM-TACA makes the plan explicit: the critic can also pass a task, such as a goal
-          position, directly to each policy. These hints are phased out over training with zeroed inputs and rising
-          dropout, so the final policies run without them.
+          The critic's credit often implies a plan, and agents that follow a different one see their credit drop sharply leading to training volatility. LLM-TACA makes the plan explicit: the critic can also pass a task identifier (such as a goal position) directly to each policy. These hints are phased out over training with zeroed inputs and rising dropout, such that the final policies run without them.
         </p>
 
         <h3>Batch training, decentralized deployment</h3>
         <p>
           Policies are updated in batches, so the critic can score whole batches of trajectories at once. Seeing them in
-          retrospect helps it notice more intricate patterns, and it greatly reduces compute time. After training, the LLM
-          is no longer needed and each agent runs its own policy.
+          retrospect helps it notice more intricate patterns, while also greatly reducing compute time. After training, our LLM critics are no longer needed and each agent runs its own fast inference policy.
         </p>
         <figure>
           <a href="static/images/LLM-Process-v7.png" target="_blank" rel="noopener">
@@ -183,16 +175,13 @@
         <h2 class="title is-3 has-text-centered">Results</h2>
         <p>
           We compare against LICA, MAPPO and QMIX on a climbing matrix game, Level-Based Foraging, Robotic Warehouse, and
-          Spaceworld, our new benchmark in which satellite robots repair a telescope and a collision ends the episode with
-          zero reward. Both of our methods reach the maximum score on Spaceworld. On Robotic Warehouse, LLM-TACA averages
-          24.12 and LLM-MCA 13.34, against 1.83 for the best baseline. All trials use Gemma-7B as the critic.
+          Spaceworld, our new benchmark in which satellite robots repair a telescope and a collision ends the episode with zero reward. Both of our methods reach the maximum score on Spaceworld. On Robotic Warehouse, LLM-TACA averages 24.12 and LLM-MCA 13.34, against 1.83 for the best baseline. All trials use Gemma-7B as the critic.
         </p>
       </div>
       <div id="charts" class="charts"></div>
       <div class="prose content">
         <p class="caption">
-          Mean collective return over five training runs; higher is better. Lines show the 95% confidence interval, cut off at
-          zero. Each chart has its own scale.
+          Mean collective return over five training runs; higher is better. Lines show the 95% confidence interval, cut off at zero. Each chart has its own scale.
         </p>
         <details open>
           <summary>All scenarios (Table 1)</summary>
